@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manage Issues · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container page">
+<div class="page-head">
+<div>
+<span class="eyebrow">ISSUE MANAGEMENT</span>
+<h1>All reported issues</h1>
+<p>Review status and adjust assistant ownership.</p>
+</div>
+</div>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<section class="card">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Student</th>
+<th>Lab/System</th>
+<th>Priority</th>
+<th>Update</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="issue:${issues}">
+<td>
+<b th:text="${issue.title}">
+</b>
+<small th:text="${'LC-' + #numbers.formatInteger(issue.id,4) + ' · ' + issue.category.name}">
+</small>
+</td>
+<td th:text="${issue.student.fullName}">
+</td>
+<td>
+<span th:text="${issue.lab.name}">
+</span>
+<small th:text="${issue.system.number}">
+</small>
+</td>
+<td>
+<span class="badge" th:classappend="${#strings.toLowerCase(issue.priority.name())}" th:text="${issue.priority}">
+</span>
+</td>
+<td>
+<form class="inline-form" th:action="@{/admin/issues/{id}(id=${issue.id})}" method="post">
+<select name="status">
+<option th:each="s:${statuses}" th:value="${s}" th:text="${#strings.replace(s.name(),'_',' ')}" th:selected="${s==issue.status}">
+</option>
+</select>
+<select name="assistantId">
+<option value="">Unassigned</option>
+<option th:each="a:${assistants}" th:value="${a.id}" th:text="${a.fullName}" th:selected="${issue.assistant != null && a.id==issue.assistant.id}">
+</option>
+</select>
+<button class="btn btn-small btn-primary">Save</button>
+</form>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

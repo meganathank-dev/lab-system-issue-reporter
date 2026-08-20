@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-bg">
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="auth-shell">
+<section class="auth-panel">
+<div class="auth-art">
+<span class="eyebrow light">WELCOME BACK</span>
+<h1>Keep every lab<br>ready to learn.</h1>
+<p>A secure workspace for students, lab assistants and administrators.</p>
+<div class="art-stat">
+<b>3 roles</b>
+<span>One coordinated workflow</span>
+</div>
+</div>
+<div class="auth-form">
+<span class="eyebrow">SECURE ACCESS</span>
+<h2>Sign in to LabCare</h2>
+<p>Use the email and password provided for your role.</p>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<div class="alert error" th:if="${param.error}">Invalid email/password or the account is disabled.</div>
+<div class="alert success" th:if="${param.logout}">You have signed out safely.</div>
+<form th:action="@{/login}" method="post">
+<label>Email address<input type="email" name="username" placeholder="you@college.edu" required autofocus>
+</label>
+<label>Password<input type="password" name="password" placeholder="Enter your password" required>
+</label>
+<button class="btn btn-primary btn-block" type="submit">Sign in →</button>
+</form>
+<p class="form-foot">New student? <a th:href="@{/register}">Create an account</a>
+</p>
+</div>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+.btn,
+.table-link,
+.quick-links a,
+.issue-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.is-loading {
+  pointer-events: none;
+  cursor: wait !important;
+  opacity: 0.82;
+}
+
+.btn-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+  animation: button-spin 0.65s linear infinite;
+}
+
+.click-ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: button-ripple 0.55s ease-out;
+  z-index: 2;
+}
+
+.hero-card-empty .btn {
+  margin-top: 28px;
+  width: max-content;
+}
+
+@keyframes button-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes button-ripple {
+  to {
+    transform: translate(-50%, -50%) scale(18);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn-spinner,
+  .click-ripple {
+    animation: none !important;
+    transition: none !important;
+  }
+}

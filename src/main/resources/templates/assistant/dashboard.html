@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant Dashboard · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container page">
+<div class="page-head">
+<div>
+<span class="eyebrow">LAB ASSISTANT WORKSPACE</span>
+<h1>Today’s issue queue</h1>
+<p>Prioritize assigned problems and keep students informed.</p>
+</div>
+<a class="btn btn-primary" th:href="@{/assistant/issues}">Open full queue →</a>
+</div>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<section class="stat-grid three">
+<article class="stat-card warning">
+<span>Open</span>
+<strong th:text="${open}">
+</strong>
+<small>Waiting to begin</small>
+</article>
+<article class="stat-card">
+<span>In progress</span>
+<strong th:text="${progress}">
+</strong>
+<small>Currently working</small>
+</article>
+<article class="stat-card success-card">
+<span>Resolved</span>
+<strong th:text="${resolved}">
+</strong>
+<small>Completed issues</small>
+</article>
+</section>
+<section class="card">
+<div class="card-head">
+<div>
+<h2>Assigned to you</h2>
+<p>Most recently reported issues.</p>
+</div>
+</div>
+<div class="issue-list">
+<a class="issue-row" th:each="issue:${issues}" th:href="@{/assistant/issues/{id}(id=${issue.id})}">
+<span class="priority-dot" th:classappend="${#strings.toLowerCase(issue.priority.name())}">
+</span>
+<div class="grow">
+<b th:text="${issue.title}">
+</b>
+<small th:text="${issue.lab.name + ' · ' + issue.system.number + ' · ' + issue.student.fullName}">
+</small>
+</div>
+<span class="badge" th:classappend="${#strings.toLowerCase(issue.status.name())}" th:text="${#strings.replace(issue.status.name(),'_',' ')}">
+</span>
+<span>→</span>
+</a>
+<div class="empty" th:if="${#lists.isEmpty(issues)}">No assigned issues.</div>
+</div>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

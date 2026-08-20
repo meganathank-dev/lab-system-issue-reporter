@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assigned Issues · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container page">
+<div class="page-head">
+<div>
+<span class="eyebrow">MY QUEUE</span>
+<h1>Assigned lab issues</h1>
+<p>Open an issue to record progress or a resolution.</p>
+</div>
+</div>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<section class="card">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Student</th>
+<th>Location</th>
+<th>Priority</th>
+<th>Status</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="issue:${issues}">
+<td>
+<b th:text="${issue.title}">
+</b>
+<small th:text="${'LC-' + #numbers.formatInteger(issue.id,4)}">
+</small>
+</td>
+<td th:text="${issue.student.fullName}">
+</td>
+<td>
+<span th:text="${issue.lab.name}">
+</span>
+<small th:text="${issue.system.number}">
+</small>
+</td>
+<td>
+<span class="badge" th:classappend="${#strings.toLowerCase(issue.priority.name())}" th:text="${issue.priority}">
+</span>
+</td>
+<td>
+<span class="badge" th:classappend="${#strings.toLowerCase(issue.status.name())}" th:text="${#strings.replace(issue.status.name(),'_',' ')}">
+</span>
+</td>
+<td>
+<a class="table-link" th:href="@{/assistant/issues/{id}(id=${issue.id})}">Review →</a>
+</td>
+</tr>
+<tr th:if="${#lists.isEmpty(issues)}">
+<td colspan="6" class="empty">No assigned issues.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

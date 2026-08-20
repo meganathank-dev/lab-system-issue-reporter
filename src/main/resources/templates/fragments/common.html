@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header" class="topbar">
+  <a class="brand" th:href="@{/}">
+<span class="brand-mark">L</span>
+<span>LabCare</span>
+</a>
+  <nav class="nav-links" id="navLinks">
+    <a th:href="@{/}" sec:authorize="!isAuthenticated()">Home</a>
+<a th:href="@{/contact}" sec:authorize="!isAuthenticated()">Contact</a>
+    <a th:href="@{/student/dashboard}" sec:authorize="hasRole('STUDENT')">Dashboard</a>
+<a th:href="@{/student/issues}" sec:authorize="hasRole('STUDENT')">My Issues</a>
+<a th:href="@{/student/issues/new}" sec:authorize="hasRole('STUDENT')">Report Issue</a>
+<a th:href="@{/student/profile}" sec:authorize="hasRole('STUDENT')">Profile</a>
+    <a th:href="@{/assistant/dashboard}" sec:authorize="hasRole('LAB_ASSISTANT')">Dashboard</a>
+<a th:href="@{/assistant/issues}" sec:authorize="hasRole('LAB_ASSISTANT')">Assigned Issues</a>
+    <a th:href="@{/admin/dashboard}" sec:authorize="hasRole('ADMIN')">Dashboard</a>
+<a th:href="@{/admin/issues}" sec:authorize="hasRole('ADMIN')">Issues</a>
+<a th:href="@{/admin/labs}" sec:authorize="hasRole('ADMIN')">Labs</a>
+<a th:href="@{/admin/systems}" sec:authorize="hasRole('ADMIN')">Systems</a>
+<a th:href="@{/admin/categories}" sec:authorize="hasRole('ADMIN')">Categories</a>
+<a th:href="@{/admin/users}" sec:authorize="hasRole('ADMIN')">Users</a>
+<a th:href="@{/admin/reports}" sec:authorize="hasRole('ADMIN')">Reports</a>
+  </nav>
+  <div class="top-actions">
+<a class="btn btn-ghost" th:href="@{/login}" sec:authorize="!isAuthenticated()">Sign in</a>
+<a class="btn btn-primary" th:href="@{/register}" sec:authorize="!isAuthenticated()">Get started</a>
+<form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+<button class="btn btn-ghost" type="submit">Sign out</button>
+</form>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+</div>
+</header>
+<div th:fragment="flash">
+<div class="alert success" th:if="${success}" th:text="${success}">
+</div>
+<div class="alert error" th:if="${error}" th:text="${error}">
+</div>
+</div>
+<footer th:fragment="footer" class="footer">
+<div>
+<a class="brand" th:href="@{/}">
+<span class="brand-mark">L</span>
+<span>LabCare</span>
+</a>
+<p>Simple issue reporting. Faster lab support.</p>
+</div>
+<p>© <span th:text="${currentYear}">
+</span> LabCare · College Mini Project</p>
+</footer>
+</body>
+</html>

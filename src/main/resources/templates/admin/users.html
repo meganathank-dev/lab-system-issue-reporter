@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Users · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container page">
+<div class="page-head">
+<div>
+<span class="eyebrow">ACCESS CONTROL</span>
+<h1>Users</h1>
+<p>Create staff accounts and control access.</p>
+</div>
+</div>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<section class="manage-grid">
+<form class="card form-card" th:action="@{/admin/users}" method="post">
+<h2>Add user</h2>
+<label>Full name<input name="fullName" required>
+</label>
+<label>Email<input type="email" name="email" required>
+</label>
+<label>Temporary password<input type="password" name="password" minlength="8" required>
+</label>
+<label>Role<select name="role">
+<option th:each="r:${roles}" th:value="${r}" th:text="${#strings.replace(r.name(),'_',' ')}">
+</option>
+</select>
+</label>
+<button class="btn btn-primary">Create user securely →</button>
+</form>
+<section class="card">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Role</th>
+<th>Created</th>
+<th>Status</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="user:${users}">
+<td>
+<b th:text="${user.fullName}">
+</b>
+<small th:text="${user.email}">
+</small>
+</td>
+<td>
+<span class="badge student" th:text="${#strings.replace(user.role.name(),'_',' ')}">
+</span>
+</td>
+<td th:text="${#temporals.format(user.createdAt,'dd MMM yyyy')}">
+</td>
+<td>
+<span class="badge" th:classappend="${user.enabled ? 'active':'rejected'}" th:text="${user.enabled ? 'ACTIVE':'DISABLED'}">
+</span>
+</td>
+<td>
+<form th:action="@{/admin/users/{id}/toggle(id=${user.id})}" method="post">
+<button class="table-link" th:text="${user.enabled ? 'Disable':'Enable'}">
+</button>
+</form>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

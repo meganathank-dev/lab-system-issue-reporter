@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container page">
+<div class="page-head">
+<div>
+<span class="eyebrow">SERVICE REPORT</span>
+<h1>Issue summary</h1>
+<p>Printable operational overview for the lab administrator.</p>
+</div>
+<button class="btn btn-secondary no-print" onclick="window.print()">Print report</button>
+</div>
+<section class="stat-grid four">
+<article class="stat-card">
+<span>Total</span>
+<strong th:text="${total}">
+</strong>
+</article>
+<article class="stat-card warning">
+<span>Open</span>
+<strong th:text="${open}">
+</strong>
+</article>
+<article class="stat-card">
+<span>In progress</span>
+<strong th:text="${progress}">
+</strong>
+</article>
+<article class="stat-card success-card">
+<span>Resolved</span>
+<strong th:text="${resolved}">
+</strong>
+<small th:text="${rejected + ' rejected'}">
+</small>
+</article>
+</section>
+<section class="card">
+<div class="card-head">
+<div>
+<h2>Detailed register</h2>
+<p>Generated from current LabCare records.</p>
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Issue</th>
+<th>Lab</th>
+<th>Category</th>
+<th>Assistant</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="i:${issues}">
+<td th:text="${'LC-' + #numbers.formatInteger(i.id,4)}">
+</td>
+<td th:text="${i.title}">
+</td>
+<td th:text="${i.lab.name}">
+</td>
+<td th:text="${i.category.name}">
+</td>
+<td th:text="${i.assistant != null ? i.assistant.fullName : 'Unassigned'}">
+</td>
+<td th:text="${#strings.replace(i.status.name(),'_',' ')}">
+</td>
+<td th:text="${#temporals.format(i.createdAt,'dd MMM yyyy')}">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

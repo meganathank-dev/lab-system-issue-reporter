@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container page">
+<div class="page-head">
+<div>
+<span class="eyebrow">ADMIN CONTROL CENTRE</span>
+<h1>Lab operations at a glance</h1>
+<p>Monitor work, ownership and service progress.</p>
+</div>
+<a class="btn btn-secondary" th:href="@{/admin/reports}">View report →</a>
+</div>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<section class="stat-grid four">
+<article class="stat-card">
+<span>Total issues</span>
+<strong th:text="${total}">
+</strong>
+<small>All reported work</small>
+</article>
+<article class="stat-card warning">
+<span>Open</span>
+<strong th:text="${open}">
+</strong>
+<small>Needs assignment/action</small>
+</article>
+<article class="stat-card">
+<span>In progress</span>
+<strong th:text="${progress}">
+</strong>
+<small>Assistants working</small>
+</article>
+<article class="stat-card success-card">
+<span>Resolved</span>
+<strong th:text="${resolved}">
+</strong>
+<small>Successfully completed</small>
+</article>
+</section>
+<section class="admin-grid">
+<article class="card">
+<div class="card-head">
+<div>
+<h2>Recent activity</h2>
+<p>Latest issue reports.</p>
+</div>
+<a th:href="@{/admin/issues}">Manage →</a>
+</div>
+<div class="issue-list">
+<div class="issue-row" th:each="issue:${issues}">
+<span class="priority-dot" th:classappend="${#strings.toLowerCase(issue.priority.name())}">
+</span>
+<div class="grow">
+<b th:text="${issue.title}">
+</b>
+<small th:text="${issue.lab.name + ' · ' + issue.student.fullName}">
+</small>
+</div>
+<span class="badge" th:classappend="${#strings.toLowerCase(issue.status.name())}" th:text="${#strings.replace(issue.status.name(),'_',' ')}">
+</span>
+</div>
+</div>
+</article>
+<aside class="card quick-links">
+<h2>Quick management</h2>
+<a th:href="@{/admin/labs}">
+<span>⌂</span>
+<div>
+<b>Labs</b>
+<small>Locations & assistants</small>
+</div>
+<i>→</i>
+</a>
+<a th:href="@{/admin/systems}">
+<span>▣</span>
+<div>
+<b>Systems</b>
+<small>Assets & availability</small>
+</div>
+<i>→</i>
+</a>
+<a th:href="@{/admin/users}">
+<span>◎</span>
+<div>
+<b>Users</b>
+<small>Roles & access</small>
+</div>
+<i>→</i>
+</a>
+<a th:href="@{/admin/categories}">
+<span>◇</span>
+<div>
+<b>Categories</b>
+<small>Issue classification</small>
+</div>
+<i>→</i>
+</a>
+</aside>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

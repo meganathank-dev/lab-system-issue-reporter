@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update Issue · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container narrow page">
+<a class="back-link" th:href="@{/assistant/issues}">← Back to assigned issues</a>
+<div class="detail-head">
+<div>
+<span class="eyebrow" th:text="${'ISSUE LC-' + #numbers.formatInteger(issue.id,4)}">
+</span>
+<h1 th:text="${issue.title}">
+</h1>
+<div class="badge-row">
+<span class="badge" th:classappend="${#strings.toLowerCase(issue.priority.name())}" th:text="${issue.priority}">
+</span>
+<span class="badge" th:classappend="${#strings.toLowerCase(issue.status.name())}" th:text="${#strings.replace(issue.status.name(),'_',' ')}">
+</span>
+</div>
+</div>
+</div>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<section class="detail-grid">
+<article class="card">
+<h2>Reported details</h2>
+<p class="description" th:text="${issue.description}">
+</p>
+<dl class="meta-grid">
+<div>
+<dt>Student</dt>
+<dd th:text="${issue.student.fullName}">
+</dd>
+</div>
+<div>
+<dt>Category</dt>
+<dd th:text="${issue.category.name}">
+</dd>
+</div>
+<div>
+<dt>Lab</dt>
+<dd th:text="${issue.lab.name}">
+</dd>
+</div>
+<div>
+<dt>System</dt>
+<dd th:text="${issue.system.number + ' · ' + issue.system.name}">
+</dd>
+</div>
+<div>
+<dt>Reported</dt>
+<dd th:text="${#temporals.format(issue.createdAt,'dd MMM yyyy, HH:mm')}">
+</dd>
+</div>
+</dl>
+</article>
+<aside class="card update-card">
+<h2>Update progress</h2>
+<form th:action="@{/assistant/issues/{id}(id=${issue.id})}" method="post">
+<label>Status<select name="status">
+<option th:each="s:${statuses}" th:value="${s}" th:text="${#strings.replace(s.name(),'_',' ')}" th:selected="${s==issue.status}">
+</option>
+</select>
+</label>
+<label>Resolution / work note<textarea name="resolutionNote" rows="6" th:text="${issue.resolutionNote}" placeholder="Describe checks or completed repair...">
+</textarea>
+</label>
+<button class="btn btn-primary btn-block">Save update →</button>
+</form>
+</aside>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

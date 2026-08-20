@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manage Systems · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container page">
+<div class="page-head">
+<div>
+<span class="eyebrow">ASSET REGISTER</span>
+<h1>Lab systems</h1>
+<p>Keep essential system identification and availability.</p>
+</div>
+</div>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<section class="manage-grid">
+<form class="card form-card" th:action="@{/admin/systems}" method="post">
+<h2>Add system</h2>
+<label>System number<input name="number" required placeholder="SYS-03">
+</label>
+<label>Display name<input name="name" required placeholder="Dell OptiPlex 7010">
+</label>
+<label>Lab<select name="labId" required>
+<option th:each="lab:${labs}" th:value="${lab.id}" th:text="${lab.name}">
+</option>
+</select>
+</label>
+<label>Status<select name="status">
+<option th:each="s:${statuses}" th:value="${s}" th:text="${#strings.replace(s.name(),'_',' ')}">
+</option>
+</select>
+</label>
+<button class="btn btn-primary">Add system →</button>
+</form>
+<section class="card">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Name</th>
+<th>Lab</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="system:${systems}">
+<td>
+<b th:text="${system.number}">
+</b>
+</td>
+<td th:text="${system.name}">
+</td>
+<td th:text="${system.lab.name}">
+</td>
+<td>
+<span class="badge" th:classappend="${#strings.toLowerCase(system.status.name())}" th:text="${#strings.replace(system.status.name(),'_',' ')}">
+</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

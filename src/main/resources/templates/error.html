@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Something went wrong · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container narrow page">
+<section class="card" style="text-align:center;padding:70px 25px">
+<span class="eyebrow">LABCARE</span>
+<h1 style="font-size:52px;margin:15px 0" th:text="${status ?: 'Error'}">Error</h1>
+<p style="color:#667085">The requested page could not be completed. Please return to your dashboard and try again.</p>
+<a class="btn btn-primary" th:href="@{/}">Return home</a>
+</section>
+</main>
+</body>
+</html>

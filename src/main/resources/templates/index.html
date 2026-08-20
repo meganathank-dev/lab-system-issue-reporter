@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabCare · Lab Issue Reporter</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main>
+<section class="hero container">
+<div class="hero-copy">
+<span class="eyebrow">● COLLEGE LAB SUPPORT, SIMPLIFIED</span>
+<h1>Report lab problems.<br>
+<span>Get back to learning.</span>
+</h1>
+<p>LabCare connects students with lab assistants through one clear, accountable issue workflow—without unnecessary complexity.</p>
+<div class="hero-actions">
+<a class="btn btn-primary btn-lg" th:href="@{/register}">Create student account →</a>
+<a class="btn btn-secondary btn-lg" th:href="@{/login}">Sign in</a>
+</div>
+<div class="trust-row">
+<span>✓ Secure accounts</span>
+<span>✓ Live status tracking</span>
+<span>✓ Clear responsibility</span>
+</div>
+</div>
+<div class="hero-card" th:if="${latestIssue != null}">
+<div class="mock-head">
+<span th:text="${'Issue LC-' + #numbers.formatInteger(latestIssue.id,4)}">Issue</span>
+<span class="badge" th:classappend="${#strings.toLowerCase(latestIssue.status.name())}" th:text="${#strings.replace(latestIssue.status.name(),'_',' ')}">STATUS</span>
+</div>
+<div class="issue-icon">▣</div>
+<h3 th:text="${latestIssue.title}">Latest issue</h3>
+<p th:text="${latestIssue.lab.name + ' · ' + latestIssue.system.number}">Lab · System</p>
+<div class="timeline">
+<div class="done">
+<b>Issue reported</b>
+<small th:text="${#temporals.format(latestIssue.createdAt,'hh:mm a')}">Time</small>
+</div>
+<div th:classappend="${latestIssue.status.name() == 'RESOLVED' ? 'done' : latestIssue.status.name() == 'IN_PROGRESS' ? 'active' : ''}">
+<b>Assistant is checking</b>
+<small th:text="${latestIssue.status.name() == 'OPEN' ? 'Waiting' : #temporals.format(latestIssue.updatedAt,'hh:mm a')}">Status</small>
+</div>
+<div th:classappend="${latestIssue.status.name() == 'RESOLVED' ? 'done' : ''}">
+<b>Resolution</b>
+<small th:text="${latestIssue.status.name() == 'RESOLVED' ? 'Completed' : latestIssue.status.name() == 'REJECTED' ? 'Rejected' : 'Pending'}">Pending</small>
+</div>
+</div>
+</div>
+<div class="hero-card hero-card-empty" th:if="${latestIssue == null}">
+<div class="mock-head"><span>LIVE ISSUE STATUS</span><span class="badge active">READY</span></div>
+<div class="issue-icon">✓</div>
+<h3>No issues reported yet</h3>
+<p>The latest submitted issue and its progress will appear here automatically.</p>
+<a class="btn btn-light" th:href="@{/register}">Report the first issue →</a>
+</div>
+</section>
+<section class="section container">
+<div class="section-head">
+<span class="eyebrow">BUILT FOR EVERY ROLE</span>
+<h2>One focused workflow</h2>
+<p>No overloaded screens. Each person sees exactly what they need.</p>
+</div>
+<div class="feature-grid">
+<article class="feature">
+<span class="feature-no">01</span>
+<div class="feature-icon">◎</div>
+<h3>Students report</h3>
+<p>Choose the lab, system, category and priority. Track every update from one place.</p>
+</article>
+<article class="feature">
+<span class="feature-no">02</span>
+<div class="feature-icon">↗</div>
+<h3>Assistants resolve</h3>
+<p>View assigned lab issues, update progress and record a clear resolution.</p>
+</article>
+<article class="feature">
+<span class="feature-no">03</span>
+<div class="feature-icon">◇</div>
+<h3>Admins coordinate</h3>
+<p>Manage labs, assets, users, categories and reports using a clean dashboard.</p>
+</article>
+</div>
+</section>
+<section class="cta container">
+<div>
+<span class="eyebrow light">READY TO REPORT?</span>
+<h2>A working lab starts with a clear report.</h2>
+</div>
+<a class="btn btn-light btn-lg" th:href="@{/register}">Get started now →</a>
+</section>
+</main>
+<div th:replace="~{fragments/common :: footer}">
+</div>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

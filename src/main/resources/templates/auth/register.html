@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-bg">
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="auth-shell">
+<section class="auth-panel compact">
+<div class="auth-art">
+<span class="eyebrow light">STUDENT ACCESS</span>
+<h1>Report clearly.<br>Track easily.</h1>
+<p>Your account gives you a private view of every issue you submit.</p>
+</div>
+<div class="auth-form">
+<span class="eyebrow">GET STARTED</span>
+<h2>Create student account</h2>
+<div class="alert error" th:if="${#fields.hasGlobalErrors()}" th:each="e:${#fields.globalErrors()}" th:text="${e}">
+</div>
+<form th:action="@{/register}" th:object="${registerForm}" method="post">
+<label>Full name<input th:field="*{fullName}" placeholder="Your full name" required>
+<small class="field-error" th:errors="*{fullName}">
+</small>
+</label>
+<label>College email<input type="email" th:field="*{email}" placeholder="student@college.edu" required>
+<small class="field-error" th:errors="*{email}">
+</small>
+</label>
+<div class="form-row">
+<label>Password<input type="password" th:field="*{password}" placeholder="Minimum 8 characters" required>
+<small class="field-error" th:errors="*{password}">
+</small>
+</label>
+<label>Confirm password<input type="password" th:field="*{confirmPassword}" placeholder="Repeat password" required>
+</label>
+</div>
+<button class="btn btn-primary btn-block" type="submit">Create secure account →</button>
+</form>
+<p class="form-foot">Already registered? <a th:href="@{/login}">Sign in</a>
+</p>
+</div>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

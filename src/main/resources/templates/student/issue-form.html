@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report Issue · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container narrow page">
+<div class="page-head">
+<div>
+<span class="eyebrow">NEW REPORT</span>
+<h1>Tell us what went wrong</h1>
+<p>Clear details help your lab assistant resolve the problem faster.</p>
+</div>
+</div>
+<section class="card form-card">
+<div class="alert error" th:if="${#fields.hasGlobalErrors()}" th:each="e:${#fields.globalErrors()}" th:text="${e}">
+</div>
+<form th:action="@{/student/issues}" th:object="${issueForm}" method="post">
+<label>Short issue title<input th:field="*{title}" placeholder="Example: Monitor shows no display" required>
+<small class="field-error" th:errors="*{title}">
+</small>
+</label>
+<div class="form-row three">
+<label>Lab<select th:field="*{labId}" id="labSelect" required>
+<option value="">Select lab</option>
+<option th:each="lab:${labs}" th:value="${lab.id}" th:text="${lab.name}">
+</option>
+</select>
+</label>
+<label>System<select th:field="*{systemId}" id="systemSelect" required>
+<option value="">Select system</option>
+<option th:each="system:${systems}" th:value="${system.id}" th:data-lab="${system.lab.id}" th:text="${system.number + ' · ' + system.name}">
+</option>
+</select>
+</label>
+<label>Category<select th:field="*{categoryId}" required>
+<option value="">Select category</option>
+<option th:each="cat:${categories}" th:value="${cat.id}" th:text="${cat.name}">
+</option>
+</select>
+</label>
+</div>
+<label>What is happening?<textarea th:field="*{description}" rows="6" placeholder="Describe what you observed and when it started..." required>
+</textarea>
+<small class="field-error" th:errors="*{description}">
+</small>
+</label>
+<fieldset>
+<legend>Priority</legend>
+<div class="priority-picker">
+<label th:each="p:${priorities}" class="radio-card">
+<input type="radio" th:field="*{priority}" th:value="${p}" required>
+<span>
+<b th:text="${p}">
+</b>
+<small th:text="${p.name() == 'LOW' ? 'Can continue working' : p.name() == 'MEDIUM' ? 'Work is affected' : 'Work is blocked'}">
+</small>
+</span>
+</label>
+</div>
+</fieldset>
+<div class="form-actions">
+<a class="btn btn-ghost" th:href="@{/student/issues}">Cancel</a>
+<button class="btn btn-primary" type="submit">Submit issue →</button>
+</div>
+</form>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>

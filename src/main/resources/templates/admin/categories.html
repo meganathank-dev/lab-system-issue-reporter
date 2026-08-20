@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Categories · LabCare</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/common :: header}">
+</div>
+<main class="container page">
+<div class="page-head">
+<div>
+<span class="eyebrow">CLASSIFICATION</span>
+<h1>Issue categories</h1>
+<p>Use simple categories for consistent reporting.</p>
+</div>
+</div>
+<div th:replace="~{fragments/common :: flash}">
+</div>
+<section class="manage-grid">
+<form class="card form-card" th:action="@{/admin/categories}" method="post">
+<h2>Add category</h2>
+<label>Name<input name="name" required placeholder="Peripheral">
+</label>
+<label>Description<textarea name="description" rows="4" placeholder="What this category covers">
+</textarea>
+</label>
+<button class="btn btn-primary">Add category →</button>
+</form>
+<section class="card">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Description</th>
+<th>Status</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="cat:${categories}">
+<td>
+<b th:text="${cat.name}">
+</b>
+</td>
+<td th:text="${cat.description}">
+</td>
+<td>
+<span class="badge" th:classappend="${cat.active ? 'active' : 'rejected'}" th:text="${cat.active ? 'ACTIVE':'INACTIVE'}">
+</span>
+</td>
+<td>
+<form th:action="@{/admin/categories/{id}/toggle(id=${cat.id})}" method="post">
+<button class="table-link" th:text="${cat.active ? 'Disable':'Enable'}">
+</button>
+</form>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</main>
+<script th:src="@{/js/app.js}">
+</script>
+</body>
+</html>
